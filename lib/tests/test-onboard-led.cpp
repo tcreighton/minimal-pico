@@ -16,6 +16,8 @@ void CStest::TestOnboardLed::testSetOnOff(Assertion::verbosity level) const {
         sleep_ms(1500);
     }
 
+    displayMessage(getVerbosityLevel(), "Led on/off test complete.");
+
     led.setEnabled(false);
 }
 
@@ -40,6 +42,9 @@ void CStest::TestOnboardLed::testBlink(Assertion::verbosity level) const {
         led.checkBlinking();    // This gives the led code some cycles.
     }
     while (led.isBlinking());
+
+    displayMessage(getVerbosityLevel(),
+        "Led blink test complete.");
 
     led.setEnabled(false);
 }
