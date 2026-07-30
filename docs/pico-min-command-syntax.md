@@ -4,12 +4,12 @@ Although some productions are given in mixed case, all commands are actually pro
 
 pico_min_command	= get_command		|		#retrieve various data from the system
 					  reset_command		|		#reboots MCU
-					  set_command 		|		#set filament or tube voltage or current targets
+					  set_command;				#set filament or tube voltage or current targets
 
 get_command			= get_command_word (system_data | info_data | temperature_data); 
-init_command		= init_command_word
+# init_command		= init_command_word;	# TODO: future improvement
 reset_command		= reset_command_word;
-set_command			= set_command_word led (on | off) | (blinking period blink-count) | (enabled | disabled);
+set_command			= set_command_word led ((on | off) | (blinking period blink-count) | (enabled | disabled));
 
 get_command_word	= "get" | "g";
 reset_command_word	= "reset";
@@ -34,7 +34,7 @@ details_report       = "details";
 
 all_key_word         = "all";
 
-temperature_name				= temp_sensor_name | all_key_word;
+# temperature_name			= temp_sensor_name | all_key_word;	# TODO: temp_sensor_name to be defined
 
 target_value					= value units;
 units							= voltage_units | current_units | dac_units;
@@ -43,7 +43,7 @@ current_units 					= "a" | "amps" | "ma" | "milliamps" | "ua" | "microamps";
 voltage_units 					= "v" | "volts" | "kv" | "kilovolts";
 
 value							= ["+" | "-"] decimal_number;
-decimal_number					= digit {digit} ["." {digit}] | "." digit {digit};
+decimal_number					= digit {digit} ["." {digit}] | "." digit {digit}; # Note leading zero is optional.
 
 # Note 1: Scientific notation (e.g., 1.23e-4) is supported via C++ parsing, 
 # though not explicitly modeled in this grammar.
@@ -52,6 +52,10 @@ decimal_number					= digit {digit} ["." {digit}] | "." digit {digit};
 
 digit = "0" | non_zero_digit;
 non_zero_digit = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9";
+
+# TODO: period and blink-count to be defined for future improvement
+# period					= ...;
+# blink-count				= ...;
 
 --------------
 Examples:
