@@ -9,7 +9,7 @@ pico_min_command	= get_command		|		#retrieve various data from the system
 get_command			= get_command_word (system_data | info_data | temperature_data); 
 init_command		= init_command_word
 reset_command		= reset_command_word;
-set_command			= set_command_word ;
+set_command			= set_command_word led (on | off) | (blinking period blink-count) | (enabled | disabled);
 
 get_command_word	= "get" | "g";
 reset_command_word	= "reset";
